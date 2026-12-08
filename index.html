@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>ようこそ — about me</title>
+    <link rel="icon" href="favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="loading">
+    <!-- ===== LOADING SCREEN ===== -->
+    <div id="loader">
+      <div class="door l"></div>
+      <div class="door r"></div>
+      <div class="ld-body">
+        <div class="ld-vert">百合の庭</div>
+        <div class="ld-logo">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" /></svg>
+          <img src="logo.png" alt="" />
+        </div>
+        <div class="ld-num">
+          <span id="pct">0</span>
+          <small>%</small>
+        </div>
+        <div class="ld-bar">
+          <i id="bar"> </i>
+        </div>
+        <button id="enter" disabled>入る &nbsp;enter</button>
+      </div>
+    </div>
+
+    <canvas id="gl"></canvas>
+    <div class="sun"></div>
+
+    <div class="decor">
+      <div class="vertical-text">百合 — LILY</div>
+      <img class="camera" src="camera.png" alt="" />
+    </div>
+
+    <button id="panelToggle" class="pill glass">about me</button>
+    <button
+      id="musicMini"
+      class="round glass music-ctl"
+      aria-label="Play or pause music"
+    ></button>
+
+    <!-- ===== ABOUT ME CARD ===== -->
+    <aside id="panel" class="glass">
+      <img class="peek" src="peek.png" alt="" />
+      <img class="bow" src="bow.png" alt="" />
+      <button
+        id="panelClose"
+        class="round small glass"
+        aria-label="Hide about me"
+      >
+        ×
+      </button>
+
+      <div class="scroll">
+        <header>
+          <div class="logo"><img src="logo.png" alt="logo" /></div>
+          <div>
+            <span class="jp-small">ようこそ</span>
+            <h1>welcome!</h1>
+          </div>
+          <div class="stamp">百<br />合</div>
+        </header>
+
+        <!-- ----- INFO + PHOTO ----- -->
+        <section class="reveal">
+          <h2>情報 <small>info</small></h2>
+          <div class="info">
+            <figure class="photo">
+              <img src="me.png" alt="Me" />
+              <i class="hanko">私</i>
+            </figure>
+            <dl>
+              <!-- EDIT: change the text inside each <dd> -->
+              <div>
+                <dt><span>名前</span>name</dt>
+                <dd>Gian Harry Guillermo</dd>
+              </div>
+              <div>
+                <dt><span>年齢</span>age</dt>
+                <dd>18 years old</dd>
+              </div>
+              <div>
+                <dt><span>場所</span>location</dt>
+                <dd>Banna, Ilocos Norte, Philippines</dd>
+              </div>
+              <div>
+                <dt><span>課程</span>course</dt>
+                <dd>Computer Science</dd>
+              </div>
+              <div>
+                <dt><span>インスタ</span>instagram</dt>
+                <dd>@ianhxy</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <!-- ----- ABOUT ME ----- -->
+        <section class="reveal">
+          <h2>自己紹介 <small>about me</small></h2>
+          <p class="bubble">
+            Hello there! I'm Gian, but you can call me Ian as my nickname. I
+            love Hirono and matcha! I often mess around with coding, experiment
+            with different things, and learn stuff beyond what I already know. A
+            little more about me: I have social anxiety, so I'm often scared of
+            public speaking or even talking to strangers. With that said, thank
+            you for taking the time to check out my QR code! ありがとう!!
+          </p>
+        </section>
+
+        <!-- ----- SKILLS ----- -->
+        <section class="reveal">
+          <h2>技能 <small>skills</small></h2>
+          <!-- EDIT: name, kanji, and --lvl (0% to 100%). --c is the liquid color: red or green. Copy a line to add more. -->
+          <div class="skills">
+            <div class="skill" style="--lvl: 85%; --c: var(--red)">
+              <b>写真</b><span>Photography</span><em>85</em>
+            </div>
+            <div class="skill" style="--lvl: 90%; --c: var(--green)">
+              <b>設計</b><span>Design</span><em>90</em>
+            </div>
+            <div class="skill" style="--lvl: 85%; --c: var(--red)">
+              <b>符号</b><span>Coding</span><em>85</em>
+            </div>
+            <div class="skill" style="--lvl: 80%; --c: var(--green)">
+              <b>文章</b><span>Writing</span><em>80</em>
+            </div>
+          </div>
+        </section>
+
+        <!-- ----- MUSIC ----- -->
+        <section class="reveal">
+          <h2>音楽 <small>music</small></h2>
+          <div class="player">
+            <div class="disc"></div>
+            <div class="pl-right">
+              <div id="trackTitle" class="track">—</div>
+              <div class="controls">
+                <button
+                  id="prev"
+                  class="round small glass"
+                  aria-label="Previous song"
+                >
+                  <svg viewBox="0 0 24 24">
+                    <path d="M6 5h2v14H6zM20 5v14L9 12z" />
+                  </svg>
+                </button>
+                <button
+                  id="play"
+                  class="round music-ctl"
+                  aria-label="Play or pause"
+                ></button>
+                <button
+                  id="next"
+                  class="round small glass"
+                  aria-label="Next song"
+                >
+                  <svg viewBox="0 0 24 24">
+                    <path d="M16 5h2v14h-2zM4 5l11 7L4 19z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <input
+            id="vol"
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            aria-label="Volume"
+          />
+          <p id="musicNote" class="note"></p>
+        </section>
+      </div>
+    </aside>
+
+    <script src="main.js"></script>
+  </body>
+</html>
