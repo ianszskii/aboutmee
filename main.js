@@ -1,9 +1,9 @@
 const PLAYLIST = [
-  { title: "Secret Door", file: "music/song1.mp3" },
-  { title: "Overdose", file: "music/song2.mp3" },
-  { title: "Real Man", file: "music/song3.mp3" },
-  { title: "dophamine", file: "music/song4.mp3" },
-  { title: "Bloodline", file: "music/song5.mp3" },
+  { title: "Secret Door", file: "song1.mp3" },
+  { title: "Overdose", file: "song2.mp3" },
+  { title: "Real Man", file: "song3.mp3" },
+  { title: "dophamine", file: "song4.mp3" },
+  { title: "Bloodline", file: "song5.mp3" },
 ];
 const PLAY_ON_OPEN = true;
 const START_VOLUME = 0.5;
@@ -37,7 +37,7 @@ tick();
 requestAnimationFrame(() =>
   setTimeout(() => {
     const s = document.createElement("script");
-    s.src = "js/flower.js";
+    s.src = "flower.js";
     s.onload = s.onerror = () => {
       ready = true;
       body.classList.add("bloom");
@@ -144,7 +144,7 @@ audio.addEventListener(
     (note.textContent =
       "couldn't find " +
       PLAYLIST[idx].file +
-      " - add your song to the music folder and list it in js/main.js"),
+      " - add your song to the music folder and list it in main.js"),
 );
 load(0);
 sync();
